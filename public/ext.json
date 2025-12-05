@@ -1,0 +1,11 @@
+{
+  "identifier": "dev.sandro.sn-ai-assistant",
+  "name": "AI Assistant",
+  "content_type": "SN|Component",
+  "area": "editor-editor",
+  "version": "1.0.0",
+  "description": "KI-gestützter Assistent zum Bearbeiten, Zusammenfassen und Verbessern deiner Notizen. Unterstützt OpenAI, Anthropic, Ollama und weitere OpenAI-kompatible APIs.",
+  "url": "https://sansan88.github.io/standard-notes-ai-assistant/",
+  "download_url": "https://sansan88.github.io/standard-notes-ai-assistant/latest.zip",
+  "latest_url": "https://sansan88.github.io/standard-notes-ai-assistant/ext.json"
+}

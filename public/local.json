@@ -1,0 +1,9 @@
+{
+  "identifier": "dev.sandro.sn-ai-assistant.local",
+  "name": "AI Assistant (Local)",
+  "content_type": "SN|Component",
+  "area": "editor-editor",
+  "version": "1.0.0",
+  "description": "KI-gestützter Assistent - Lokale Entwicklungsversion",
+  "url": "http://localhost:5173"
+}

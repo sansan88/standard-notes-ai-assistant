@@ -1,0 +1,24 @@
+{
+  "name": "sn-ai-assistant",
+  "version": "1.0.0",
+  "description": "AI Assistant Plugin for Standard Notes - Connect OpenAI-compatible APIs to enhance your notes",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "zip": "npm run build && cd dist && zip -r ../latest.zip ."
+  },
+  "dependencies": {
+    "preact": "^10.19.3",
+    "sn-extension-api": "^0.4.0 "
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12"
+  },
+  "sn": {
+    "main": "index.html"
+  }
+}
