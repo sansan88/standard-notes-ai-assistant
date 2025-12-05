@@ -1,6 +1,6 @@
 {
   "name": "sn-ai-assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI Assistant Plugin for Standard Notes - Connect OpenAI-compatible APIs to enhance your notes",
   "type": "module",
   "scripts": {
