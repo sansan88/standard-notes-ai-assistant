@@ -25,25 +25,35 @@ function normalizeBaseUrl(url: string): string {
   return url.replace(/\/+$/, '');
 }
 
-// Proxy-Konfiguration für CORS-Umgehung
-const PROXY_MAPPINGS: Record<string, string> = {
+// Proxy-Konfiguration für CORS-Umgehung (Entwicklung)
+const DEV_PROXY_MAPPINGS: Record<string, string> = {
   'https://api.infomaniak.com': '/api/infomaniak',
   'https://api.openai.com': '/api/openai',
   'https://generativelanguage.googleapis.com': '/api/google',
 };
 
-// URL für Proxy umschreiben (nur in Entwicklung)
-function getProxiedUrl(url: string): string {
-  // Im Produktionsmodus direkt die URL verwenden
-  if (import.meta.env.PROD) {
+// URL für Proxy umschreiben
+function getProxiedUrl(url: string, corsProxy?: string): string {
+  // Lokale URLs nicht proxyen
+  if (url.includes('localhost') || url.includes('127.0.0.1')) {
     return url;
   }
 
-  // Im Entwicklungsmodus URL durch Proxy leiten
-  for (const [originalHost, proxyPath] of Object.entries(PROXY_MAPPINGS)) {
-    if (url.startsWith(originalHost)) {
-      return url.replace(originalHost, proxyPath);
+  // Im Entwicklungsmodus: Vite Dev-Proxy verwenden
+  if (import.meta.env.DEV) {
+    for (const [originalHost, proxyPath] of Object.entries(DEV_PROXY_MAPPINGS)) {
+      if (url.startsWith(originalHost)) {
+        return url.replace(originalHost, proxyPath);
+      }
     }
+  }
+
+  // Im Produktionsmodus: Benutzer-CORS-Proxy verwenden (falls konfiguriert)
+  if (corsProxy) {
+    // CORS-Proxy-Format: https://proxy.example.com/
+    // Ergebnis: https://proxy.example.com/https://api.example.com/...
+    const proxyBase = corsProxy.replace(/\/+$/, '');
+    return `${proxyBase}/${url}`;
   }
 
   return url;
@@ -53,6 +63,7 @@ function getProxiedUrl(url: string): string {
 export async function fetchModels(
   apiEndpoint: string,
   apiKey: string,
+  corsProxy?: string,
   signal?: AbortSignal
 ): Promise<FetchModelsResponse> {
   if (!apiEndpoint) {
@@ -60,7 +71,7 @@ export async function fetchModels(
   }
 
   const baseUrl = normalizeBaseUrl(apiEndpoint);
-  const modelsUrl = getProxiedUrl(`${baseUrl}/models`);
+  const modelsUrl = getProxiedUrl(`${baseUrl}/models`, corsProxy);
 
   try {
     const headers: Record<string, string> = {
@@ -142,7 +153,7 @@ export async function callAI(
   }
 
   const baseUrl = normalizeBaseUrl(settings.apiEndpoint);
-  const chatUrl = getProxiedUrl(`${baseUrl}/chat/completions`);
+  const chatUrl = getProxiedUrl(`${baseUrl}/chat/completions`, settings.corsProxy);
 
   try {
     const headers: Record<string, string> = {

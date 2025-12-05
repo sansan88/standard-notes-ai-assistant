@@ -37,7 +37,7 @@ export function SettingsPanel({ settings, onSettingsChange, onClose }: SettingsP
     setModelsLoading(true);
     setModelsError(null);
 
-    const result = await fetchModels(settings.apiEndpoint, settings.apiKey);
+    const result = await fetchModels(settings.apiEndpoint, settings.apiKey, settings.corsProxy);
 
     setModelsLoading(false);
 
@@ -105,6 +105,32 @@ export function SettingsPanel({ settings, onSettingsChange, onClose }: SettingsP
         />
         <span className="hint-text">Wird lokal gespeichert, nicht an Standard Notes gesendet.</span>
       </div>
+
+      <details className="form-group">
+        <summary style={{ cursor: 'pointer', marginBottom: '8px' }}>
+          <strong>CORS-Proxy</strong> (optional)
+        </summary>
+        <input
+          id="cors-proxy"
+          type="url"
+          value={settings.corsProxy}
+          onChange={(e) => onSettingsChange({ corsProxy: (e.target as HTMLInputElement).value })}
+          placeholder="https://your-cors-proxy.example.com/"
+        />
+        <span className="hint-text">
+          Für APIs ohne CORS-Support (z.B. Infomaniak). Der Proxy leitet Anfragen weiter und fügt CORS-Header hinzu.
+        </span>
+        <details className="hint-details">
+          <summary>Proxy einrichten</summary>
+          <p style={{ fontSize: '12px', margin: '8px 0' }}>
+            Kostenlose Optionen:
+          </p>
+          <ul className="hint-list">
+            <li><code>Cloudflare Worker</code> - eigener Proxy</li>
+            <li><code>cors.sh</code> - öffentlicher Proxy</li>
+          </ul>
+        </details>
+      </details>
 
       <div className="form-group">
         <label htmlFor="model">Modell</label>
