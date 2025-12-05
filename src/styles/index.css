@@ -204,6 +204,47 @@ body {
   opacity: 0.8;
 }
 
+.hint-inline {
+  font-size: 11px;
+  color: var(--sn-stylekit-secondary-foreground-color);
+  opacity: 0.7;
+  font-weight: normal;
+}
+
+.hint-details {
+  margin-top: 4px;
+}
+
+.hint-details summary {
+  font-size: 11px;
+  color: var(--ai-accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.hint-details summary:hover {
+  text-decoration: underline;
+}
+
+.hint-list {
+  margin: 4px 0 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--sn-stylekit-secondary-foreground-color);
+}
+
+.hint-list li {
+  margin-bottom: 2px;
+}
+
+.hint-list code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--sn-stylekit-contrast-background-color);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
 /* ========================================
    Action Buttons
    ======================================== */

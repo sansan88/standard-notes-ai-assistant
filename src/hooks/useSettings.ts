@@ -10,9 +10,9 @@ export interface AISettings {
 }
 
 const DEFAULT_SETTINGS: AISettings = {
-  apiEndpoint: 'https://api.openai.com/v1',
+  apiEndpoint: '',
   apiKey: '',
-  model: 'gpt-4o-mini',
+  model: '',
   temperature: 0.7,
   maxTokens: 2048,
 };
@@ -64,9 +64,9 @@ export function useSettings() {
     });
   }, []);
 
-  // Ollama benötigt keinen API-Key
-  const isOllama = settings.apiEndpoint.includes('localhost:11434');
-  const isConfigured = Boolean(settings.apiEndpoint && settings.model && (isOllama || settings.apiKey));
+  // Lokale Server (localhost/127.0.0.1) benötigen keinen API-Key
+  const isLocalServer = settings.apiEndpoint.includes('localhost') || settings.apiEndpoint.includes('127.0.0.1');
+  const isConfigured = Boolean(settings.apiEndpoint && settings.model && (isLocalServer || settings.apiKey));
 
   return {
     settings,
