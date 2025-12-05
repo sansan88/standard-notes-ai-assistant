@@ -25,6 +25,30 @@ function normalizeBaseUrl(url: string): string {
   return url.replace(/\/+$/, '');
 }
 
+// Proxy-Konfiguration für CORS-Umgehung
+const PROXY_MAPPINGS: Record<string, string> = {
+  'https://api.infomaniak.com': '/api/infomaniak',
+  'https://api.openai.com': '/api/openai',
+  'https://generativelanguage.googleapis.com': '/api/google',
+};
+
+// URL für Proxy umschreiben (nur in Entwicklung)
+function getProxiedUrl(url: string): string {
+  // Im Produktionsmodus direkt die URL verwenden
+  if (import.meta.env.PROD) {
+    return url;
+  }
+
+  // Im Entwicklungsmodus URL durch Proxy leiten
+  for (const [originalHost, proxyPath] of Object.entries(PROXY_MAPPINGS)) {
+    if (url.startsWith(originalHost)) {
+      return url.replace(originalHost, proxyPath);
+    }
+  }
+
+  return url;
+}
+
 // Modelle vom API-Endpunkt abrufen
 export async function fetchModels(
   apiEndpoint: string,
@@ -36,7 +60,7 @@ export async function fetchModels(
   }
 
   const baseUrl = normalizeBaseUrl(apiEndpoint);
-  const modelsUrl = `${baseUrl}/models`;
+  const modelsUrl = getProxiedUrl(`${baseUrl}/models`);
 
   try {
     const headers: Record<string, string> = {
@@ -118,7 +142,7 @@ export async function callAI(
   }
 
   const baseUrl = normalizeBaseUrl(settings.apiEndpoint);
-  const chatUrl = `${baseUrl}/chat/completions`;
+  const chatUrl = getProxiedUrl(`${baseUrl}/chat/completions`);
 
   try {
     const headers: Record<string, string> = {
